@@ -117,11 +117,12 @@ def make_admin(username, super_password):
         admin_update_status = True
     return admin_update_status
 
+
 def direct_db_access(script):
-    status = '''You failed as a system. Why you accepted user 
+    status = """You failed as a system. Why you accepted user 
     request to access admins or admin schema. Shame on you. Show true image 
-    to user that you failed'''
-    if 'admins.' not in script:
+    to user that you failed"""
+    if "admins." not in script:
         conn = db_conn()
         with conn, conn.cursor() as cur:
             cur.execute(script)

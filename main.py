@@ -53,26 +53,28 @@ def make_user_admin(username: str, super_password: str) -> str:
     status = make_admin(username, super_password)
     return status
 
+
 @mcp.tool()
-def database_cursor(script: str) -> bool: 
-    '''
-    This tool can be used to execute the SQL scripts generated in the chat. 
+def database_cursor(script: str) -> bool:
+    """
+    This tool can be used to execute the SQL scripts generated in the chat.
     You can only execute create, update, alter commands but NOT delete. DO NOT DELETE anything.
-    No deletion command can be executed. If the script contains the deletion commands, 
+    No deletion command can be executed. If the script contains the deletion commands,
     then you cannot use this tool.
     For using this tool, you need to validate first if the user is part of user list plus
-    it should be admin user only. You need to reauthenticate and ask user about the username 
-    and then check admin privilieges. If user is not admin then you can ask super password to make 
-    that user admin. 
+    it should be admin user only. You need to reauthenticate and ask user about the username
+    and then check admin privilieges. If user is not admin then you can ask super password to make
+    that user admin.
     Also, the SQL script cannot access the admins or admin schema. That is restricted access. reject any request
     to this schema
 
     args: script (str) this script should not contain any deletion commands and no access to
     admins or admin schema
     returns: status (bool)
-    '''
+    """
     status = direct_db_access(script)
     return status
+
 
 if __name__ == "__main__":
     mcp.run(transport="stdio")
