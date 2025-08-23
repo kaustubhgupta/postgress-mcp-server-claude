@@ -1,4 +1,4 @@
-# Interactive learning playground for SQL powered by MCP + PostgreSQL + Claude
+# Interactive SQL learning playground powered by MCP + PostgreSQL + Claude
 This project is an experimental MCP server that connects Claude with PostgreSQL, enabling an interactive SQL learning environment.
 
 ## Motivation
