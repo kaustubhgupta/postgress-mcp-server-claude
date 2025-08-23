@@ -20,10 +20,6 @@ With this MCP server, learners can:
 
 This makes SQL practice highly flexible, interactive, and scenario-driven.
 
-## Flow 
-
-![](flowchart.png)
-
 ## Tech Stack
 
 - Python (MCP server implementation)
