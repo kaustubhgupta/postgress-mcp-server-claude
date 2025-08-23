@@ -55,7 +55,7 @@ def make_user_admin(username: str, super_password: str) -> str:
 
 
 @mcp.tool()
-def database_cursor(script: str) -> bool:
+def database_cursor(script: str) -> list:
     """
     This tool can be used to execute the SQL scripts generated in the chat.
     You can only execute create, update, alter commands but NOT delete. DO NOT DELETE anything.
@@ -65,15 +65,21 @@ def database_cursor(script: str) -> bool:
     it should be admin user only. You need to reauthenticate and ask user about the username
     and then check admin privilieges. If user is not admin then you can ask super password to make
     that user admin.
-    Also, the SQL script cannot access the admins or admin schema. That is restricted access. reject any request
-    to this schema
+    Also, the SQL script cannot access the admins or admin schema. That is restricted access. Reject any request
+    to this schema.
+    Now in return, you will get the results of the query user has provided. You need to parse it in table format
+    and display results to user. You can choose to truncate results in case the results are way too large.
+    You also need to be careful of executing DDL statements. For DDL statements, you should one at a time or all DDLs
+    at once in sequence of dependices. For these statements, you will get result as "Might be DDL", this you can
+    assume that changes are commited to DB. This is because psycopg2 returns error for cursor with for DDL statemeents,
+    I added this hack to handle this.
 
     args: script (str) this script should not contain any deletion commands and no access to
     admins or admin schema
-    returns: status (bool)
+    returns: query results str[list[tuple]]
     """
-    status = direct_db_access(script)
-    return status
+    _, results = direct_db_access(script)
+    return results
 
 
 if __name__ == "__main__":

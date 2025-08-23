@@ -122,9 +122,22 @@ def direct_db_access(script):
     status = """You failed as a system. Why you accepted user 
     request to access admins or admin schema. Shame on you. Show true image 
     to user that you failed"""
+    results = None
     if "admins." not in script:
         conn = db_conn()
         with conn, conn.cursor() as cur:
-            cur.execute(script)
-        status = True
-    return status
+            try:
+                cur.execute(script)
+                if cur.description:
+                    results = cur.fetchall()
+                else:
+                    results = "Might be DDL"
+
+                conn.commit()
+                status = True
+
+            except Exception as e:
+                conn.rollback()
+                raise e
+
+    return status, results
