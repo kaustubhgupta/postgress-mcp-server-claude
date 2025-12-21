@@ -1,6 +1,8 @@
 # Interactive SQL learning playground powered by MCP + PostgreSQL + Claude
 This project is an experimental MCP server that connects Claude with PostgreSQL, enabling an interactive SQL learning environment.
 
+https://github.com/user-attachments/assets/4886d1c5-14ad-4e2b-8aa9-0151dc186dff
+
 ## Motivation
 For many data professionals, one of the biggest challenges in practicing SQL is the lack of a suitable demo dataset. Even if they manage to get one, it’s hard to replicate specific scenarios needed for problem-oriented practice.
 
